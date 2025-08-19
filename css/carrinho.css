@@ -1,0 +1,42 @@
+body {
+    background-color: #ffb5ed;
+}
+
+h2{
+    color: #ff39ce ;
+    text-align: center;
+}
+
+#total {
+    font-style: bold;
+    color: rgb(238, 83, 155);
+    text-align: right;
+}
+body.tema-escuro {
+    background-color: #000 !important;
+    color: #e83e8c !important;
+  }
+  
+  .tema-escuro .btn-primary {
+    background-color: #e83e8c;
+    border-color: #e83e8c;
+  }
+  
+  .tema-escuro .btn-outline-light {
+    color: #e83e8c !important;
+    border-color: #e83e8c !important;
+  }
+  
+  .tema-escuro .card,
+  .tema-escuro .list-group-item {
+    background-color: #111;
+    color: #e83e8c;
+    border-color: #e83e8c;
+  }
+  
+  .tema-escuro h1,
+  .tema-escuro h4,
+  .tema-escuro h5 {
+    color: #e83e8c !important;
+  }
+  

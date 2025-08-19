@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalhes Slime Rancher</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap + Tema -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/produtos.css">
+</head>
+<body>
+
+  <!-- Header com voltar e tema -->
+  <header class="bg-dark text-white py-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="produtos.html" class="btn btn-outline-light">&#8592; Catálogo</a>
+      <h1 class="h5 m-0">Detalhes do Jogo</h1>
+      <button id="toggle-tema" class="btn btn-outline-light">Modo Escuro</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo do jogo -->
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5">
+        <img src="../img/slime.png" class="img-fluid rounded mb-4" alt="Capa do Jogo">
+      </div>
+      <div class="col-md-7">
+        <h2 id="nome-jogo">Slime Rancher</h2>
+        <p><strong> Gênero:</strong> Fofo / Indie / Aventura / Exploração</p>
+        <p id="descricao-jogo">
+          Slime Rancher é um jogo em primeira pessoa não-linear encantador. Jogue como Beatrix LeBeau: uma jovem e corajosa rancheira que parte para uma nova vida a mil anos-luz de distância da Terra, na Borda Muito Distante.
+A cada dia, você enfrentará novos desafios e riscos para enriquecer no negócio de criação de slimes. Colete slimes coloridos, cultive plantações, colha recursos e explore os ermos bravios com a ajuda da sua inestimáel e versátil vacpack.</p>
+        <br>
+        <p>NOTA: ★★★★☆</p>
+<button class="btn btn-primary" onclick="adicionarAoCarrinho()">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script do carrinho e tema -->
+  <script>
+    function adicionarAoCarrinho() {
+      const produto = {
+        id: 4, nome: "Slime Rancher", preco: 59.99, imagem: "../img/slime.png", link: "SlimeRancher.html"   
+      };
+
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      carrinho.push(produto);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      alert(`${produto.nome} foi adicionado ao carrinho!`);
+    }
+
+    // Modo escuro
+    const body = document.body;
+    const botaoTema = document.getElementById("toggle-tema");
+
+    if (localStorage.getItem("tema") === "escuro") {
+      body.classList.add("tema-escuro");
+      botaoTema.textContent = "Modo Claro";
+    }
+
+    botaoTema.addEventListener("click", () => {
+      body.classList.toggle("tema-escuro");
+      const modo = body.classList.contains("tema-escuro") ? "escuro" : "claro";
+      localStorage.setItem("tema", modo);
+      botaoTema.textContent = modo === "escuro" ? "Modo Claro" : "Modo Escuro";
+    });
+  </script>
+</body>
+</html>
